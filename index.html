@@ -1,112 +1,296 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SmechMobile Coalition</title>
 <meta name="description" content="A home for AI-assisted mobile Linux ports, postmarketOS/Nura compatible, with honest disclosure.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap">
 <style>
+  /* === tokens === */
   :root {
-    --bg: #f6f7f4; --fg: #1d2420; --muted: #55605a; --card: #ffffff;
-    --line: #d9ded8; --accent: #1f6f4a; --accent-fg: #ffffff; --code: #eceee9;
+    --bg:      #F7F6FF;
+    --bg2:     #EDEAFF;
+    --fg:      #0E0C1A;
+    --muted:   #5A5570;
+    --card:    #FFFFFF;
+    --line:    #DCD8F0;
+    --accent:  #5B2FE0;
+    --accent2: #8B5CF6;
+    --gold:    #C47F17;
+    --accent-fg: #FFFFFF;
+    --code:    #EDE9FF;
   }
   @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #121714; --fg: #e6ebe7; --muted: #9aa69f; --card: #1a211d;
-      --line: #2c3631; --accent: #5cc08d; --accent-fg: #0d1511; --code: #202823;
+    :root:not([data-theme="light"]) {
+      --bg:      #0C0A14;
+      --bg2:     #130F22;
+      --fg:      #EDEAFF;
+      --muted:   #9890B8;
+      --card:    #16122A;
+      --line:    #2A2445;
+      --accent:  #7C5CEF;
+      --accent2: #A78BFA;
+      --gold:    #E9A225;
+      --accent-fg: #FFFFFF;
+      --code:    #1E1A30;
+      color-scheme: dark;
     }
   }
-  * { box-sizing: border-box; }
+  :root[data-theme="dark"] {
+    --bg:      #0C0A14;
+    --bg2:     #130F22;
+    --fg:      #EDEAFF;
+    --muted:   #9890B8;
+    --card:    #16122A;
+    --line:    #2A2445;
+    --accent:  #7C5CEF;
+    --accent2: #A78BFA;
+    --gold:    #E9A225;
+    --accent-fg: #FFFFFF;
+    --code:    #1E1A30;
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
   body {
-    margin: 0; background: var(--bg); color: var(--fg);
-    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
   }
-  .wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; }
-  header { padding: 3.5rem 0 2rem; }
-  .tag { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
-  h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; margin: .4rem 0 1rem; text-wrap: balance; }
-  h2 { font-size: 1.35rem; margin: 2.6rem 0 .6rem; text-wrap: balance; }
-  p { margin: .6rem 0; }
-  .lead { font-size: 1.15rem; color: var(--muted); max-width: 38rem; }
-  .btns { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.4rem; }
-  a.btn {
-    display: inline-block; padding: .65rem 1.1rem; border-radius: .5rem;
-    text-decoration: none; font-weight: 600; border: 1px solid var(--accent);
+
+  .wrap {
+    max-width: 48rem;
+    margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
   }
-  a.primary { background: var(--accent); color: var(--accent-fg); }
-  a.ghost { color: var(--accent); }
-  a { color: var(--accent); }
+
+  /* === hero === */
+  .hero {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--line);
+    padding-block: 3.5rem 3rem;
+  }
+  .hero-inner {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .mascot-wrap {
+    flex-shrink: 0;
+    width: 96px;
+    height: 96px;
+    border-radius: 24px;
+    overflow: hidden;
+    background: var(--bg);
+    border: 2px solid var(--line);
+    box-shadow: 0 4px 24px color-mix(in srgb, var(--accent) 18%, transparent);
+  }
+  .mascot-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .hero-text { flex: 1; min-width: 200px; }
+  .coalition-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: .4rem;
+  }
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin: 0 0 .75rem;
+    text-wrap: balance;
+    color: var(--fg);
+  }
+  .lead {
+    color: var(--muted);
+    font-size: 1.05rem;
+    margin: 0 0 1.4rem;
+    max-width: 36rem;
+  }
+
+  /* === buttons === */
+  .btns { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .btn {
+    display: inline-block;
+    padding: .6rem 1.1rem;
+    border-radius: 8px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: .95rem;
+    text-decoration: none;
+    border: 1.5px solid var(--accent);
+    transition: opacity .15s;
+  }
+  .btn:hover { opacity: .82; }
+  .btn.primary { background: var(--accent); color: var(--accent-fg); }
+  .btn.ghost   { color: var(--accent); background: transparent; }
+
+  /* === body content === */
+  .content { padding-block: 2.8rem; }
+  h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 2.6rem 0 .6rem;
+    text-wrap: balance;
+    color: var(--fg);
+  }
+  h2:first-child { margin-top: 0; }
+  p  { margin: .55rem 0; }
+  a  { color: var(--accent2); text-underline-offset: 3px; }
   ul { padding-left: 1.2rem; }
-  li { margin: .35rem 0; }
-  .grid { display: grid; gap: .9rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); margin-top: .8rem; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: .7rem; padding: 1rem 1.1rem; }
-  .card h3 { margin: 0 0 .3rem; font-size: 1.05rem; }
-  .card p { margin: 0; color: var(--muted); font-size: .95rem; }
-  code { background: var(--code); padding: .1rem .35rem; border-radius: .3rem; font-size: .92em; }
+  li { margin: .4rem 0; }
   ol li { margin: .45rem 0; }
-  footer { margin: 3.5rem 0 2.5rem; padding-top: 1.2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
-  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  code {
+    background: var(--code);
+    padding: .1rem .38rem;
+    border-radius: 4px;
+    font-size: .9em;
+    color: var(--accent2);
+  }
+
+  /* === repo cards === */
+  .grid {
+    display: grid;
+    gap: .85rem;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    margin-top: .9rem;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 1rem 1.15rem;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .card:hover {
+    border-color: var(--accent2);
+    box-shadow: 0 2px 16px color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+  .card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 .3rem;
+    color: var(--accent2);
+  }
+  .card p { margin: 0; color: var(--muted); font-size: .92rem; }
+
+  /* === divider === */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 2.4rem 0 0;
+  }
+
+  /* === footer === */
+  footer {
+    padding-block: 1.5rem 2rem;
+    color: var(--muted);
+    font-size: .88rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.5rem;
+    align-items: center;
+  }
+  footer a { color: var(--muted); }
+  .not-affiliated {
+    font-size: .82rem;
+    color: var(--muted);
+    opacity: .7;
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="tag">SmechMobile Coalition</div>
-    <h1>A home for AI-assisted mobile Linux ports</h1>
-    <p class="lead">AI help is welcome here, as long as it is disclosed honestly and a human takes
-      responsibility for the work. Ports are compatible with postmarketOS and Nura.</p>
-    <div class="btns">
-      <a class="btn primary" href="https://github.com/SmechMobile-Coalition/smaports/blob/main/CONTRIBUTING.md">Submit a port</a>
-      <a class="btn ghost" href="https://github.com/SmechMobile-Coalition/org-policy">Read the rules</a>
-      <a class="btn ghost" href="https://github.com/SmechMobile-Coalition">GitHub</a>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-inner">
+      <div class="mascot-wrap">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAMAAABlApw1AAADAFBMVEX////vsGjzuHLys2vztm/ztW7wsWoAAADytG30t3HxsmvytW/vr2fvrmburWTtrGPztnBWJwBTJQBQJAAkDgBZKAAJBQMFAgFpMQCXTQOZTwMsEgCSSQEoEACAPgBHHwD1uXODQAEcCwBiLgAVCAAgDQFmMABcKgBNIgCcUAOUTAK2cTPrqmFvNABDHQDLiEWPSAIPBgDBfT1AHABKIQBsMgCHQgHOiUaxXwkyFQCKRAHEbxTKhkPws213OQCMRgHjjCepWQemVwftqmF5OwFyNgDQjEgvEwCrXAp9PQCyYg5fLAChUwM0FgA6GQDtrmbEfz3Jdhg3FwA9GgC4czPAbhPqqF+1ZQ/NdhfQehp0OQGeUwbSfh3WgR/IhELJcRO6Zg6jVQXFgT+uWweuXw2+ahDTj0rHgkDmkSu0YQmqaTDVkk2xbjO2ZAvFcha4ZxDahSLsnDKtbTK7axMODQvvojffiiamWgr+/v7ekCzopl3klS+bXCfCaxHLehy5djimZy6+Zwz2s0T5ukq9ejueYSpxRhyiYyy1czZjY2PAezrcmlbVhiPgn1nko1yCgoL6yVuVWiahVgrt7e0XFRHZl1L6xYHwqDz0rD99USPaiiheOhiNViX6wVLmnDRqPhjmojyGTxxAQEDmp2LAcxoaGhn3vXcnGApJSUl6SRr19fWurq8kIx5TMRKQkJDpr2uLaj+amprEeSA2NTT6+vqkpKRvb28tLCxWVlXFnFnxulAxHgqhXRGxahlyVzN4eHjNgSOHSQeSZSWpYxTEgkLfz5Xc3NxEKRGMUA6OVhjFxcXm5ub5z2egaCDsw4FsPQyVcUO9fSY7JQ+4uLhDIwiYVA1VLAergkxbVD1GQS9KLhMyLB7Nzc1JOR+7jE9hNg17ZEB7RAyrciS9iTLcpmPSn13qt3PU1NSXjWbhqlBVQSW3rX5eSyz723eYXhnnuWLPsGupjlPOkTb2zXv1zZNvak/634jMwY3Zu33UnTrTl1CddTX54ZumnXP46auAelpx8mRIAAAACXBIWXMAAAEJAAABCQG7HZ2mAAAgAElEQVR4nO2cd1TT97//xSIfJIhk78TsIQkJGWZIYtKELAgmIYYshgQEBMKOFARkq6iAelFU3F+11WrVap11tXbY2mHt+na33+59v22/+3c+nwTbe+/vjt890fZ7fjzPkT88nMPr8XnN9/h8ZkxrWtOa1rSmNa1pTWta05rWtKY1rWlNa1rTmta0pjWtaf1/rEc2/P6fG/5RMf3UyV/+x8knn3n04cdXPwZq9akNj7z88cYVv555/7mefejUnsceeXDGRswXmw4+GP21FU8+svo0BvgPaj6x+pHfn/xf/Zm7pAcfPYgFAAwW2P/oioNvnml+bMWMGRsfOnUYAADMm6/98ZO/ff7jE5B+/PyTf7z2+mEQqvng4w9t/G2Y/+zj+wHgxD++/fPV2xjswcewLx4DHnr2VDMAYK6/++2Zt4fevxqqqqpdtbK4cGLy07Pzvv/hr3//8ZPXILo9Dz/7a1t/8plTzUDzHz9/+0LZquJihRIAsOfPH9jfDIjtN597TiviKVatKilZtWqluri4uDBQ31q5qHWiddfX3//1ib/98TAAYA8++mv6YcVDpwHg8Cc/FWjlpFJFYXEJwYkFRDgkgJHStBQaQbFq1apVtYqysrKyUG15sdcbqF+0qLW1PlhYXNj26R/++uM/3gQAYM+jv1ZCfLwHwLz+t+e/U5RVrSourlXoeDqaE0vBSZkcAUWbW1ui0PFEcrmWxNMpqmpLir1BR0mVoqxMUaIu9HoLi4vbvv7rj3/cDwCHH37w17D/980A5vO/f9oZVJdVgQxleDmPhiNqbBgkzsJXlNfytXIajVTqUXu9gWAg4CgJhSCPKPQ8nk5RDkXV93//+ycYADj9KwTSQ83A659/9OKFqxcutderFVVluQQVhSITcshKm4ZvNuMtFhrJXOcNBOvrWxctqqxsaGlpmHBY9bqqkhKFTq8vU1StUhe2J//1iT9igP0P3+s4OrkJM7AdLuUiuUgk/OaF4TI9gScyGo0cOoptIPE1OAYtog4Eg8Fgfeuiykow9he1tLS0NDS0Nun0JerileVVZWVlVeWFwV3fgwinH763Xvg9VsqAw5FILhKOgHOp3JsinlYlYOCkYriPRmPYBDx1MGp+ZXtDy5ae3t7e3i0tDYsgBcP6spWFAe9Kc65erygvnPz+idewwKZH7mWTfhjgoBFcqlDikggRbAYHQTVQjAwOkm6XydhIHC9cYi1TlPpLS0v1ZYraEkegbbxnR894C+SMRYtavU2hqmJv0OspJZFyFYWTP/z4GgbY8+S9A1gNIJES120GTu4POzqPXxjDEeE4BlfI5LDRXA0JL1LJDYL3vnruuefO83llZbqq2nJHfXvD+HhLQwxhkVdRW+wNeNVmioGgU+/6/onXgeZ75YSNG5qxtwZ2PyUi8f1jHnddYWGgzoAScqhMpw0hNVBk7K1/OfP1jZGzLZOtwc5wRLFyVRleq8JHPA4wJRbF5NBXFXsLHYGmy2ya393+wyfNwMF7kQkbV2OBTe/+5bJcrtLieWPnVaKxUJXC6nNK88RIOBWHHvj26y3tjrC6MFjZ0NAWVK+si9QWegvLdSSSiIQPFdYvikJUVp7XVkEN7tJ7CIPW+ukTrwP7H7nrTeHkCQDY/9NXNBptLOwItrW3OXI5aB+Px2PkkckIKhLxlz9Zq6x1ra1e9crC1vaWhnb1yk5KqNgbCAQicjyPIAoFF1WCybCosuE43O/xFgbrG66yuEZS29/fBIBTd9n+Z/cAm/7xzVcU1Zi1ydEZbK0crvOUytEMGp6tpNulktvv77Oa9bpIU2trsG6VOtjS0tK2Ut35Sq26sLi4uDyC1/IIY+76ynYQobJl4imLWV1Y39AQeI+MlL/40+sAsOGuJsLv9wOv/dSo5UesTWqHw3Fpom0iqDbztGibAOekC13IMZrxvXB52KwLt7ZNOFaV17eMt7Sp1Q5RVe2qVeUry8ur8Cqef8zjrWxoqFxUOb7lfQbBHQyOj7eFbqGoho/+dhh47C52tZebsf/45ilCJGRVmCOefZeGj5+nCSyXRSIKnIuUsOxKAxwBR7P31dWVh8JtlYuCK8vrx8e3tBUXWmn6WhBg5cpyq0g7Nua3BhtaWioXtezY9Y7RHAy2t0x4LtMBzIGLL2EP3rU8eAiD+fzMKx5ryK/CW5v2dR4/vm+fo1zO4TA0DLtQgiKibXA0h4PmvBjwOiJ17ZWVrStXVvZs2dFWXCjS0EiR8pUrix1qd0T1SigUcbdv2bKlpWfk7G4cbd+iicn62tAtAACwALD67pj/4OOY5s/ftob9lzU0cySyr228pb21PlC4MqS1UblSp51FZKDRaDiHA4e/GPTWmesbKhvqV6rHd/TeaFN7BDS5XOW3utWFhY6wH39hXyg00dOzo3fHyI4rDJm8c6LdqwjfxAKYU6sfviv2n3wMwHz+50sRA5thuDzWNDzZ0FBZHwwUrlxZoifBXVSnkg7noNEMn0Zg4+AmvQF1U3tLQ4s34B0ZuXGjvIQvo6m0WhHB467zBrxN/gvHm9zDu3aMjIzs6r1iwwms6glHbXmTHThxl5rBKQDz+deXnsKxbWhDyN3ZOTkeWFVlzsXjeSQ8SY7McxKJoP1smc9gZCCfm6yvDwfHW8ZbCut33bhx47taPZMq5+PxeL6/qa442OoYuzrRNNHedvbGyNnW8afQDEakarizVlFyGzh9V9aajwKHf/z+qgDHtt08H7Kq27bs2jVZuag1qI4YDBSLRSAko+xoNNoGd5qQOIHNdnZRpVfd2tPT0+YdHrkxclbPu8XMk5EIfjweH+r0FrZPhC60eY63158dGdlVv+spro2tV3SW15aVv3NXFggn9wN/+/v7MhmOc/tCyKyub9sxAo5mrfXe4pDGaGQI4Cy6EA23IchYLJCHk3E+GG9oDwd6dvT2BByTIzt2RHKNYhbKJuLpQQJHvWPLROh421jTRGBkZCTQ2u5Dsg1l5jpdbVndubuRxQ8Drz/xnAYn4CC+CimaHPVnv+xtqFxUX1ioDnt0FjabgVDSuQgknIilo8RYk8z29I7xLe7A+I4dOyZKLvX2bjnOE2FRZCJXRNDx8PiIo7W1p81zfOLCvs72kZFd6tZ9SDSDr7OGyxTWC0zsQ3EHONH8xNMUnI+BvGK21tUN99zo7enp6e0Zr+wsqTL7VTg02oXicpFOLIpIJjOxKBv6Rm/vpLptpGfHrvKS4fGGdpKczDTl5VFFvDI9Hs/rHB/vbQ9ZjxP2OSZ37Oh0B19Bohk8XVlVqaL2qrj54Tj34xXNb/5kYGgE6IsXrGHPxJbekS+/PHPlvZvvsN97ZYznxxttCBdZKqWKyUqniUymA3mMt0d6ewsDZ7f09KrLdJUNDXwKV0w05dmpIr9CwcPzLvVs6Wk3R6yiJseunp6msEOGgDP0ZrO5VBd+Hws8Hl+AjcBrZ2RyDWNbptXc1N7SM/LlNwNwBBKJRCAQcIaGYhAgnGSq1ETPkzqdLiWRjkUf+rKnZ9I7uaWh16HTO9oXWWlGAGVS5kmor4xZ1WaebnjL+Hi7dWxM63FMjm8JhyNcDsKg0+lyeQrHFQB4NK4AHwN//IucooGfqVWMtTe07PjhVQ4HjYgSwOEIuECAJhKpUqaSikTChS6lUsyyfT3e0Out31LZ0qYvDbXWd9IoTLrS5XS6pFcjZofHr2gdb2loKx3Dq0KB1i2TBLMBaYNb9Ho9L7e27UUmJq5b3c8AnzzN1zCOfaDmDVe2b/nhVRzOhoYj0Gg46Ac4HI1m5BGFeXQXg8OBo5F2Mh1AftBT2RD0tixqbS/LzfUGgzRanthkl9jtEmRTKFTnKV0ZbGho6OT7Rdpw0DvehCch4ByEVqcvxZvdk+8Dh+NYTFc8BPyNRuHYvqkze9qDLTe+ERgFbJxPIwD7AhqOQCAQSCpRIlYi2DYOg+Mko1Bi+tNnWyvr1fWV9ZUlPF44GOCrEFhlHpXqcgltx5usdTpdXbChvd1Dw4tI7uDwJEGkkXLQnJBe78d76ia3Yh+LH8CMR4FPNALEse+8/onAxJYfdmssAqPPaGMIBOD4g4YjkXAq2Y6RMNgcBk5CJLPIdEA24m2tdwcqg61qP9/s9Y7JZQA5T4IUSoRSxKWmcBPeUxdobw+o5H6a3+toCWlVUgQH8YpZr8eby9vGmUD8XLDiEeATgQ3xjdvtb1u568tvNDSL0eJj4wRspFSKBLMAiRCi8uhCHIcjg+eRUWQyCus6W9caLPe2eusLS0W5hYVWCg2g57moCKGEyn3vUjhs5qnVw4vaQj68Vu5xDF/Sym1SBJzRpC+N4OsCuwaAOHaDDcALOM4LX4fN++rUN354Wis3yC1sHNrJorNYLJRSAoYQnZgnZSDZ6DxynkuiJIuZH1yqC4YdQa+3sIqEryt0W/BiLN0uRHKEEiryq0A47I+o64KLAnKDyEJTuycIcosQgeC+4inV60s7216MZ0PeAPyFPfDX402EQKjty+fkfLlWi2PY6XQWimgiolh0MlUqJJOFSDTcZidLpEgk1YnCPr0r7HWHC73FheV+UnlhHYVvwopZEimHI5RIEfs6wx681V3nbQ3LaCojvzwQltPgLgQC0WnODfM9be2s/fHrZo8DV2zffmp1m8Pms5/S8HgV38h2sVhkpdPudNrzlGS6yeVEUZFSpIQskXLQcK7LJL69pcRdZ64rLC5cadZWORxakhTLZJKpUjZHSuXi2tzhEN9arg4O830UmibU1CmSG/O4cOT5Jp0+QJho3wbEr5KeArbCny8Jh6zm8JcX+DwSXo7jslDEPLtLKJEIhXankoVysiRSKpVop3LQSKqTSGaiet0etd7tLS4ubpLrCx08EhtLR9GdVK6RjaQinmr3eEK55eXuiSaZxWIkWTv9cjlSYkNwOhWl7gudbc8BG+IGsBq4ufVDvYNvLb10g0Dg8fFGNgpFJprynEIqVUiVOO1OIosspApdRCFVaHcSico8OvZPE9ZyXW2guFjtUBGKC80kA5ZJJrKEVI6BzZXCj9eHPRFzeYkjwDdqNBqzu4mmotg5Nu7V8pA+EJ64hN0TRwD2twU6B7+Mt2sXnsD3awUSFIqodNrtdqddIpQKbx+6eYsoMRFNJjILRUaRlWQUC/uXLZ5yhS5YXFzcyScVF1aRtFgxmUwkSqkcA0fK9U0GPB5/eUk4GBZoNEa/Va0S0RBSGVrmKPfUeYY7zzXHbYNiNYB4fsztwfv9Z4/zeH4eBYci2oVUKpUqyTOZ7IcGO0Y7Op7evXv79oGdO3feIorFGCwWO9DrDteWggCOiEpduIpEwIrJTpNJSBXiNAgu58JkXW1I5/aoHSqfz6gKufkqkszFlnEvuD11bnfTO8Az8QN45/mIe4zPi4x4/Dw9wYBA5UmoVKkwj0g03e6omV/T31FT0LVmTVdNY/dgx+jowBEUgHmjt9NakhsoLC52WFVNjnK8Xywm2l1KE1zIVTGkcMp4ZUmVv87j8UbYRqPB3KSn+S15No3tlXDI3RmxHgIeiR/A9k91aj6eEBop9eeaRRoJ2Qk+fjBSnB0F8wsKru3du3b5gsVr1qxZ0zW/pntwcHD7rQO9w9YSvyOgLi5sooUd5bxclpioFEqUSATVQuEi2MMtXqvO47Y6PDKB0adXWA1+kQtplMk9VkWnP/RK/Ibq1cCr3+nccjy+6SzBr9DJNWSiS2Ingh331uj8gq6u5fPmzZv3u3nzsvduzlm2ePHigu7u7p3iP7Vbw353vVpdXEcJFboJuXYxmSjhukw+BkIlQ6Av9zaUW8cc1iY1CWf08c0KCol0W4gzssN6njuiN8cvi1cDZ140Kyx4/PFdfl2YIGKgTHYTimgio251zJ9f0PXneRBAVP8y7+jezdeqB3ejrrRYS3jh1mJ1cafFHygn5EoxKKWQS3U5DVyBHMFhvNgTCEfUTVZ12GcUqMxlIhr+Joqhkfn9fLOHF2FtilcrO4j9Q8hspvD5l4b9irCIgCAriSiwfyE7agoKCpbeNytxNmj/v/ysiqVdxCM94ZJcc1ux2xEwiLzlvFwEFkVUSrnUPISPK/chOJxdDe5QyBFyO+QCmUWnwBt5l5kSgYaWy+c1kfySuM1ze5q/L9Xl0kik4eO5VqtqTEgmovJMKDp3tGb+/IKCvffNmjVrVmLi7F8gHM3MvG0arwvr8W2Fdd5hI81RgvdzMGIWOY8rFToNaJwIzYE/1zNcG/Faw3URBs6nt/pl+DExim3x+Un4sIiAjFsZOnz461I9AQRoKq01i/R5ZJTJxKLferp6fkFBwbqU5ORZsxJBgsRE0BUQQcXCnZLvAuGIfDiorgsaLeoqEo+BxYqZZKeUKkFSEHINmsM421BidpQrmsIMmc8f0gtIYyYmVaPBk0hmEp8Rr4XlCszrn+bqCRQtKejRl+vxpWQUmchi3d49OL+gYH5mShQAUvrs9NmzZ8+e+bt5a5cdon4wrNBRHIGSkoDPUK4gERjYAweYYpRdKnRaBDg5nMP5oKfTGu4MedwymZFgjhhVESkTJbPItSQ/XuQD4rRNuhF47bvcUrxFSwpa9W4/zw92W/qt3aONBQUF89elpNyXPGU/ZD5IMHvv4u3U9yd0OprbW1Lb6fOVlInwDMzO0a1iMVlCddooaJoNjr7S21ZrDZqtbo1MwI+ENKrIbTGdY6BoRXiCyhCvaehj4N3j/lwSRUQKhPRuXi6fhSLTWYcgBxR0JaSk3AcSzEpMhKX/TJC9eFRypU2nN3gKyxUOo6DELCKwxQPbO7azmGSXyyVnyHBIzs0dLWHFsFXRZBHI+HqPQD7GZtKFRh9Jy+fJKfECeAj4tjY3V0TRirxmnRuv07JQdDHz0Gh1QUFXQWbyfffdlwy6YBYMlggSzATtnzczc1B4aFJf6jMXrjTXCWS1ZhKPId492lgzeE7MsitlBrQBwUH/qafOOlxi9mgFOJK+iS2KGMQsMk5AUol4NFq8AB4HzphBAJGoU29uElkpKBZTzNrdDTqgYB0sOTk5eRYsEZaYmA66IH3m7JmgNg9Jbu7i5foi6hJ9nQBXqxfhGfbuvrVDNd1viFFOCQ0tkKFtz/VOKDodOivByCbp3Wh+5LIYxULKtCotj0LDxgng4KZPy3L9JAtJW6dXhPEeA4pJF98abQQB5ickw2Aw8F96enpi4mzIBZD2rhHe3kLINfrVVbl1AlxVqYiAk1Rf+93erMbqbUyTSYDj+OC2mzsmw46A2TymYYj0brgowhejWHaZSqXCxw3gZPMXl0K5BJGPr3XrFGGex8eis8RHRsEWMD8rOxv0AEgA5nD2sWNHo5VoZvKa25IeQqmA7w7l1slwtTwtwSZpzPnd79Z3NTa+QSdKjQgGBw7/dLyuLlAV0RsYIrMbLde/IkaRiWi5Sk6yxAlgxTPAt2NXI3ySAC+CAJp8dBQL887g/Pnz5xfkpKSAZTQKkAh7CwDezI5m8cxrO13j/lKZSK3zu3E4D19FQEuGcmAz520eaqw+QCcKbAgcEvFBb0A9XB4ZM7BFnjDcUupnopQsqkVLUxkocfLAKcx3/EMhLZ/NJ7nNijDP7WOR6did1SDA/M1RABgEAHsVvGd5LB1K45nLdwv/NJYrU7lLeR6crFYr5yFdfRUwGCwhZ6hxOxOFxCHZXO6V3om64c5SggYn8ljhPj+eiXKi8oxaGk1jiVMSH35r37ltYRWJwec3haqaeGofikzHDkQB1iVN2Q9LTEx+FwR4K30elARr+4XfnefJVOW5/FqczKqi8aSSrOVgxuzta2x8ie4SIG0I7qHeNkcgEOEbcaKwFSHg8ZkoF4qMU9FoRk18AD4GLp4DPmuiaW18ksda28RzG1BEOnagEQLYmwASxADSPwMA7OrmP8yECtH6GuEH5wkyVW0uqQqHM9NoPKEw68/JycnZ2Zk11VvpRBkczuHaetsdjs6QSMDme8xSHI/EREnIKIaKQjEK4gOwGgBOA2/so6jgeJI5XNvEKzegTHTsoRoIID9hygWJibCZmwDg9EnsMRjogNn5WcIXr+JlckWutgyHi1BoBDt38WYYLDklZX1NY+NLLDQbgZZKz066mxwhuYyND41RcQStGCUxoThaikXAiA/AhsefWbH/3HEKTegnjTVVuXNrfSglHbu7Zv78ofldCQlJSVM5ADsK3uI9BbwZraPpRdL3r5JwtLJceS6bXWqQ8+23s9bCZs1KSUnKrGncShfikHAu908Nbo8nRBHI+BGCEIeXi1ESZRQAHq815YoVe8TDFoqQIMLXVbl1ZQYQYBTyQBZo/33JMBhUiD6K3pVungnm8MzZf7793AU5m1KWS8GzcaUaldb+zpp16YnJ96UkrR+qqUYpGXAEV/pBi9scMRtkMnypyMXmUzAol5Ns01IsMmn8tkdPAR8YKNLLJFFdVbm5zIJS0sUdEEARGEH3QS5ITk4+EwXA/CE9HfTA3neeu0BjW3R4igiH82tEFPvOrPXpyWDdSrpW0/gGHby5xn1/sra01OzDyXh+mp1NMmBYLieRraIYZPb47c09ClyhGYTvEUTuqhKdQo5S0lEQwFAOCAA1AlAfTQFA8+js9JtfXaXgLKUqigon4GvwPvtA1l5YckpSSkrC2qGanUwpGoHkXplUlJZGBDgBgeez40QyDN1lJ+LkFoOMHL8d9o2Yt76ySX2lpKaq2rKyyywl81zUA8sTIIKo/bAPgU0gwAEwftJnpyceevqqBWfINdBoMo3WQsC5tmZlJKekJCUlJcztq9ktJnIQCOTT7aFcfykOJyAQ2BKBloOhu5xEAY2ikTHjtiaeseIx7FdUOKOW5KmqUuhELCXzehRgbUJSElRHk8EkTm4+DQJ8AT799PR02NanIhq2AW+kWQQ0LY1nc23PSkqOEeQMjdKZcCQcubvN7OcRGDgfns+RGlVSMQhgoFE0RuyJeNkPxtA2oQ3dRApVKcylfLqSeSQKsA5MYqgRgGmQ/Sb0gsCr6bNnp8MS0xO3PjXmY1tIRppBoFKpCHBXf1Z2cvJ9IEHC2qGOA2IuFwTQ8Qh8m8yH5yOQRrlEzLQ7iRbQA8DBuNm/YmMzncvgWPn6Wl0pD88yMbdFc2A9FELZ0U4Gg32xvxkAmo9CUzXkAb+RbdEa5T6fSEXCc+3dS5NngUUoJSlh/VDHS2IhCDBcSiCIODgfXyRF+Gh5EACNRtEw4nrnYAMgNnHGzIRVPAKJgCLSt/WDAAV7ExISUlKypwigWegLWHr6VAjhjWyLXKA1GghaPEHi7MpMhiVHy9Dcro4jYicYQgEeniBHszUkGhXto6HETGeeSUujaODxWhJDOnkawOTxy7W1fL5ciyLTd3aDOypdcxMSkrLvjHOw7AMAAJyB1pUQwGWRgG0xaPBGFZ6Ex+fdWlwRrbcpKUmpWR3bxCYkHPmUA8/HG+Bsg0gjZGgoYiYzT0kU0SiaOLYBUB83Axh/mGDmaw12FpE+AO6odGXlp0JJkA31sfR02JlNmGMwcBiFXLD1slzGsGhoPC2JTyKI8nYu3QwBZKckJSQUdewUExFw5FPleL6IjcBZVAwqWyPA0JlKJZFPoxmE8dudhvTkfuBp2vmIHKdEoZSsgZqCgq41RflQFcpOhiXHoij7KDRMRz0wcJmCsxkNFotBY6HRGMr+pWtBgOyUlKSE1MyOnWIyAo14WkHiU9AImYWGkAqMaAwKBMDTaBY7EOfr1B83v3SVHZGQiUSiiT4wVNC1ZnFOfmp0GIpWIUjQqh4MIljyAM3HYBgoNIpFY5M6nTsXL10P/hbkgPzMjgEMCo5GvKIXkXxwhMyikSIFRqGYzDSZiASanGIC4n1/8RTwvoZqokqIeSb6ob6urqxlyyGA6DwdA5jal5g9Oz15wMKwMSg+BkLidN56Z3TxsmX5ycngNJqUkJqW0x8FOM/TqoxIhMyCo6IZRiKTyCSaiAS5nEbGxvsS7EPYKwa0FOEi2k30rVl9fYsXbk5NBZMgORmWCNoes3/2TMgH6bMHcBwOh2pXmpTCQx01i5ctW5gCLQfAPjAFAD/PV8lxXLjMwBBy4EY63QQC4OVyORkTZ/tXPIsdMPjgSJPJFQVYumBtPpjFsSKUfieEwEkOdMROrtDucrpuv3Ooo3HN0qXLipZnx+xPSkit6N85BWCAc9ECDYeKRgvEqDwm2UTkq1TauAPMWLHpLb6MIyTmCZWsrdf61ixcvj4tCpAd3VeBVgXp0cUA2Ape3bb1yvbR/sHGrsVLly1blrkuCbQfckBCfkX/NgwZDkdE+BSBlMsxChBcNAeOMTmZRBNZLtLiTXEPoRknrp9HI+gmCdXOupi5JitzbUZ+PrgkgxoZaHFiemJ6FAAc50Cgo0u7spZFtTYpOxn0ADRJJKTm9G/DEOFwuFluYUu5DAEbvLjjEjvtIICPxMfb43jdYwrgpVdkLOAcmutCXVyQlZWzdy4EEI2h9Gjtj21rzYw1g/yiItD6oqKKfBjUw2IRlJC6oP8I1gSHs3MtBjQVyZbZuAgkmky32+lEExlH4vPjdzxwR6ffshCxAN1HFRIv5mRdW5uRkR/rZCABZDC0FpsXs392evrRhQsXFi1bVrE3VmRBALCKJuRn9l/HOuFwH98o4HKROBxaikSgxWSJi05WEhEkkUAc304M3f07wgQ2YDHvSRCmd/98rWJtRsbc/PyEKEE2DBog7jgg6oT0o5kLixZszkiPjXegCyAHJOQv7D+HkcDhFJqRQUXCZWykFIlQMu0SF52uVCpFUixmQ7xv4n8MAJtefhAL3BSile9+tKBibcbcGACUx+lQEP1bgNkz160/Gt3zjeYEBJCQkJCQUTSIwnLhCJpRgJYiOWy2lCskMlESiZAuViqJXGB//F8Qf3TT4xtnnMQADCRa+e7RiuVrM+amgTkwtagBAWbOBA8swSACVwYn7eYAAAk8SURBVJWg2TPTY6cG6bEYgnI4aW/RIEYMh8PlMhySi7Ax0CYmhkl2USVCJkBWErHNH8fd/hkzTkK1FODC0Xnv/mH5cigH8lOToHEIBEiPOWBeNAlmQnvVUeNBkF8CJOxd2IFFwdE2C44hRSBsErFYTM+zC6lCqhhg5rHifXP0Z604AWDJVOJFCACsQtFpKBtM48RfVKHosj6aF9HlQSwFogCp6zNHMSwknM3GoakuMl2MYZKJeS4kVSrFAABT3Hz33pc++ehpAMC89oflyzdDOZAajaCpZgb5ABwmZkY98AvF7IeKUOq6zOqXMGIJBy5FYTCYA0eYdJPSzrVRkVLsnj13+XWmFc+sBqYAolmcApUhiGBmDCC2Oxd79NGf0bVMCmh//trMocGddDETg8Gc27Z7+24xyp5HZXCkCCmw+sENJ+7yi4kngdeeBwEywDROhbLgw6MxF8Ti52eCqGNg6dCwBC3GUiGAvurujusH3ti5fbS/e/AQhuhyonFoLoJ698L//wIQjaGEpKQzmE1H70zTP3vgZ4DopJSdnA0mQGrq3M2Z1xqrqwcHBwe7QQ1g8iQuNgOOlJLjuhT+T7QC+/rzFRW/BHgVAL5Ih0Wn6tm/6GZQ9Z8KoGxwlEtKTUhNzZ+7PLOoq6axGlQ3dLfF6ULK0EglFth/Nwrov9MKDAiwPANKgtRUsCo2A9gz0HEZ7E4pis3Viemx8xsoh6ESlJqWX7Eg89pQlKC7urFmG93lgsOVTCyw4Z68ZN/8+vMVy+8ApCYlJLwFABdhUDGFxQCgc6aZ0YefOCs9OghFIyghHwTI7KqpaWxsrB7Kyuo7wnQJ8zBM1AHg3nxvYhPkgSVQDKVCLjgGAAeOZoNnluBRzezYsjI2VEeXmz87IDU/P2fBgsyioZr5Q31ZWVmLs65j6Cwx68juc9h784L9/hMQAEiQD9WhhA8xAHAMOnMFz7xhsd41ezYMln3xwLHsO/tBoPlz8lPzF4AqKipatnTx4sVZfTvPXT9yaHR0O2v/PbF/xuE3Yx4A6yi4LEtNuAgAzR9CHoglAnjwDcbPCwCwCRbdv44C5Kem5mdkQgSZUYDFfd2D/R0dHaPbxafvIUDFkiVgEqSlQXn8UTMAvBWzPxk6NYaur8z8sBkAPoNWDNCWIhRBqWl7o/aDi4WlSxcv7qquHuzv7+jvwMZvQ/e/1OnD/1pRUfEARJAPKiEh4UwzALwLiz5rGMgBXuNKh30GAMDb4PZjCrSvDhKkpeWvz1ywIDNzCiArq2uopqamunr73XoV9N/rxB2AjCgAmMovgKfcsWCZlTwLvAICSz8GnhzH7I8CpOan5ccAoOXa0sWLs7LWrOnr66qu3nov2jCoPZv+NeffAoAE4MO+CJVS8OlDey0vYAGg+SMIIBsiAHMgLT9tXWYm5ICFRZADogCN1QP3og3HACoqKtYvgQjAZQ1EAFYi7MXsnxMh/W0sAGC/BbdSpjwA2p+Wn7r2DkA0i9esWdPX1di9M87vX/3nAM2gB9Y/AGUBVInSwOoOBhHw2atgPwB19IVmyCcxgKSpJpCWnzYFMFVHQYChxu5twMv3BuAgBvLAAw88AJXSuflQN0hNBSMGAJo/e+Htt98+9gV05PfW0aj9SbEEyM9PS5uTv/mO/VM5AAG8Ece3Hv5LPYYFAdZFXQDV0lgmvLrp330Y7LOjKSnZSdFVDLQQyE9LS0vLXx4LoGgVhezvG2ocfOkeTRIzVgM/bY4CPDCVB2AY5ecnfPgF9hfmY44lpSQlRYMHsj81DVJ+xZ0AWnqnCtU0Dh7A3KNP9TwCvLs3p2Lz+imCuVBDBjM5P/+jY2/FvtC26eKHd4InKfr8o/anzc3JzFyQGQOIEvR1NfZvjeNbG/+1Nm5q/mZzTs669evXP7BkCZgIc9PSpjpCfv7et1849sKrH2VnJ0WzN5a/CXPSoM49FwRYEK1B0RDKyurrauzYzrxXVRQ8OH7zp7U5Oct/jiIwE6IIaalQuER3HLPBY+HYfu6cKYC5GVNzBBRCkP3dHaPXgU337otbqwHMC39ekJOzfG0UISMj4/5oU4uO19GtiuSp/puUCgKA9kN6IHPB1ByxdGlWVlbW0GD/6BvAvXPAjBkP7geAi0WZOTk5ORXrIIL7o0v8/DnRYxsIIOW+lOg2BDRFg8E/d+7c+zPmrr/TxcAI6usD7b8OACfu5de2njkBAKxtV7IycxYsqNi8DvIBmAn5+XPmpEZ3u5Ji8Q/ZD9ZP6Onff//9GeuiNSjWxboaB/u3vwQAp+7tJ9tWvHwQ3ER7Y6C7r2jBgpzNa9cvybgfivG0KEHCVPWB4h/M3bS0ufffD4KujTUBqIsNDfZ3DDCBw/eoCf9SGx8BGbAHto12XVuQk1Oxed0DUC7PmQPFUULSnQYA1c/o889YAgJkZkIpvHhxX/Vgx/brALD61/hwIfhty0dXg3dsWEe2NnYtjUGAXpiTlgr6IWZ/Qiz+oce/JGPJ5ijA0sVZQ939o9exwP74f4rh/wHj4w0nAMgR24eywGjKWb7uATAXoAkvNTrAzYHCBwRYsiRjyfIYQF/1YP9WFgA89qt/+/LZRw6CUxDzja3VXVlFUU+sz0ibMwecnefE2u/9YKWCsh2aJIqWdlUPdhzBAgef+U18CnbFkw/vATPi3Lat3UNZUIFdvnZ9xlTwz43ZDwZRRs7ChZlFXY3Vg7sPAHH/DMb/WitmzHjyMWiUE2/rru4qyoGaxOYlUPTE4j+mawsXFtU0NnZvFwP3agXwP9WTD0OxJH5poL+mK+qHCtARMfOjU8e6rIV9jdXV3YeYwP7fmP0zorF0EFyKic9t217Tdw3sdFCvAxs22LMfWJcDbop2DxwAgMd+I1/f/Q968OXHT2MhT+wcrRkCOx2knIrly5dX5GR1d3ePvgT8usXzv9eDz2wAsxrAHjiytXuob9nCGMSCzJru/m1iYP89/krn/0oPvvz4CTCcsKzrA6ONQ11ZRZmZ16r7B1gA9tQ/gflRrfj4kdWHoSUa89z1I9u2bbvOBIA9/2wfOn/2ocf37J9aKmNPvPyb/Ir5f6uND21YfXDPntW/wdL5P9Y/55Of1rSmNa1pTWta05rWtKY1rWlNa1rTmta0pjWtaU1rWr8VzZgx4/8AiDtgISzGiAsAAAAASUVORK5CYII=" alt="Smech mascot" width="96" height="96">
+      </div>
+      <div class="hero-text">
+        <div class="coalition-label">SmechMobile Coalition</div>
+        <h1>AI-assisted mobile Linux,<br>open to everyone</h1>
+        <p class="lead">AI help is welcome here — as long as it is disclosed honestly and a human takes responsibility. Ports run on postmarketOS and Nura.</p>
+        <div class="btns">
+          <a class="btn primary" href="https://github.com/SmechMobile-Coalition/smaports/blob/main/CONTRIBUTING.md">Submit a port</a>
+          <a class="btn ghost" href="https://github.com/SmechMobile-Coalition/org-policy">Read the rules</a>
+          <a class="btn ghost" href="https://github.com/SmechMobile-Coalition">GitHub</a>
+        </div>
+      </div>
     </div>
-  </header>
+  </div>
+</section>
 
-  <main>
-    <h2>What this is, and isn't</h2>
-    <p>It is a place to collect ports: device packages, kernels and patches. It is not an operating
-      system, and today it is not a postmarketOS fork. We are <strong>not affiliated</strong> with
-      postmarketOS or Nura.</p>
+<div class="wrap content">
 
-    <h2>How it works</h2>
-    <ul>
-      <li>Every commit is signed off (<code>git commit -s</code>).</li>
-      <li>AI help is disclosed per commit with an <code>Assisted-by:</code> line. A human signs off and
-        takes responsibility for the change.</li>
-      <li>Upstream authors and licenses are always kept.</li>
-      <li>New original port work is <strong>GPL-3.0-or-later</strong>. Upstream code keeps its upstream license.</li>
-      <li>We send nothing AI-assisted to projects that don't accept it.</li>
-    </ul>
+  <h2>What this is, and isn't</h2>
+  <p>A place to collect ports: device packages, kernels, and patches. Not an operating system, and today not a postmarketOS fork. We are <strong>not affiliated</strong> with postmarketOS or Nura.</p>
 
-    <h2>The repositories</h2>
-    <div class="grid">
-      <div class="card"><h3><a href="https://github.com/SmechMobile-Coalition/org-policy">org-policy</a></h3>
-        <p>The rules, short and readable.</p></div>
-      <div class="card"><h3><a href="https://github.com/SmechMobile-Coalition/smaports">smaports</a></h3>
-        <p>Our own ports. This is where you submit yours.</p></div>
-      <div class="card"><h3><a href="https://github.com/SmechMobile-Coalition/pmaports">pmaports</a></h3>
-        <p>The upstream package tree with its original structure, minus the SM-T220 packages.</p></div>
-    </div>
+  <h2>How it works</h2>
+  <ul>
+    <li>Every commit is signed off (<code>git commit -s</code>).</li>
+    <li>AI help is disclosed per commit with an <code>Assisted-by:</code> line. A human signs off and takes responsibility.</li>
+    <li>Upstream authors and licenses are always kept.</li>
+    <li>New original port work is <strong>GPL-3.0-or-later</strong>. Upstream code keeps its upstream license.</li>
+    <li>We send nothing AI-assisted to projects that don't accept it.</li>
+  </ul>
 
-    <h2>Submit a port</h2>
-    <ol>
-      <li>Read <a href="https://github.com/SmechMobile-Coalition/smaports/blob/main/CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a>.</li>
-      <li>Fork <code>smaports</code> and branch from <code>submissions</code>.</li>
-      <li>Open a pull request against the <code>submissions</code> branch.</li>
-    </ol>
-    <p>You keep your name on it, and your license stays as it is. Please say honestly what you
-      tested and what you didn't.</p>
+  <h2>The repositories</h2>
+  <div class="grid">
+    <a class="card" href="https://github.com/SmechMobile-Coalition/org-policy">
+      <h3>org-policy</h3>
+      <p>The rules, short and readable.</p>
+    </a>
+    <a class="card" href="https://github.com/SmechMobile-Coalition/smaports">
+      <h3>smaports</h3>
+      <p>Our own ports. Submit yours here.</p>
+    </a>
+    <a class="card" href="https://github.com/SmechMobile-Coalition/pmaports">
+      <h3>pmaports</h3>
+      <p>The upstream package tree with its original structure.</p>
+    </a>
+  </div>
 
-    <h2>Where this could go</h2>
-    <p>Today this is a small collection point. With funding, members and enough people who want it, it
-      could grow into a full-scale postmarketOS/Nura fork that continues its own work. That is a
-      possibility, not a promise or a timeline.</p>
-  </main>
+  <h2>Submit a port</h2>
+  <ol>
+    <li>Read <a href="https://github.com/SmechMobile-Coalition/smaports/blob/main/CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a>.</li>
+    <li>Fork <code>smaports</code> and branch from <code>submissions</code>.</li>
+    <li>Open a pull request against the <code>submissions</code> branch.</li>
+  </ol>
+  <p>You keep your name on it, your license stays as it is. Say honestly what you tested and what you didn't.</p>
+
+  <h2>Where this could go</h2>
+  <p>Today a small collection point. With funding, members, and enough people who want it, it could grow into a full-scale postmarketOS/Nura fork. That is a possibility, not a promise or a timeline.</p>
+
+  <hr class="divider">
 
   <footer>
-    SmechMobile Coalition. Not affiliated with postmarketOS or Nura.
+    <span>SmechMobile Coalition</span>
     <a href="https://github.com/SmechMobile-Coalition">github.com/SmechMobile-Coalition</a>
+    <span class="not-affiliated">Not affiliated with postmarketOS or Nura.</span>
   </footer>
+
 </div>
 </body>
 </html>
