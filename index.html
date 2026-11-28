@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmechMobile Coalition</title>
+<meta name="description" content="A home for AI-assisted mobile Linux ports, postmarketOS/Nura compatible, with honest disclosure.">
+<style>
+  :root {
+    --bg: #f6f7f4; --fg: #1d2420; --muted: #55605a; --card: #ffffff;
+    --line: #d9ded8; --accent: #1f6f4a; --accent-fg: #ffffff; --code: #eceee9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121714; --fg: #e6ebe7; --muted: #9aa69f; --card: #1a211d;
+      --line: #2c3631; --accent: #5cc08d; --accent-fg: #0d1511; --code: #202823;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; }
+  header { padding: 3.5rem 0 2rem; }
+  .tag { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; margin: .4rem 0 1rem; text-wrap: balance; }
+  h2 { font-size: 1.35rem; margin: 2.6rem 0 .6rem; text-wrap: balance; }
+  p { margin: .6rem 0; }
+  .lead { font-size: 1.15rem; color: var(--muted); max-width: 38rem; }
+  .btns { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.4rem; }
+  a.btn {
+    display: inline-block; padding: .65rem 1.1rem; border-radius: .5rem;
+    text-decoration: none; font-weight: 600; border: 1px solid var(--accent);
+  }
+  a.primary { background: var(--accent); color: var(--accent-fg); }
+  a.ghost { color: var(--accent); }
+  a { color: var(--accent); }
+  ul { padding-left: 1.2rem; }
+  li { margin: .35rem 0; }
+  .grid { display: grid; gap: .9rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); margin-top: .8rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: .7rem; padding: 1rem 1.1rem; }
+  .card h3 { margin: 0 0 .3rem; font-size: 1.05rem; }
+  .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+  code { background: var(--code); padding: .1rem .35rem; border-radius: .3rem; font-size: .92em; }
+  ol li { margin: .45rem 0; }
+  footer { margin: 3.5rem 0 2.5rem; padding-top: 1.2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="tag">SmechMobile Coalition</div>
+    <h1>A home for AI-assisted mobile Linux ports</h1>
+    <p class="lead">AI help is welcome here, as long as it is disclosed honestly and a human takes
+      responsibility for the work. Ports are compatible with postmarketOS and Nura.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/SmechMobile-Coalition/smaports/blob/main/CONTRIBUTING.md">Submit a port</a>
+      <a class="btn ghost" href="https://github.com/SmechMobile-Coalition/org-policy">Read the rules</a>
+      <a class="btn ghost" href="https://github.com/SmechMobile-Coalition">GitHub</a>
+    </div>
+  </header>
+
+  <main>
+    <h2>What this is, and isn't</h2>
+    <p>It is a place to collect ports: device packages, kernels and patches. It is not an operating
+      system, and today it is not a postmarketOS fork. We are <strong>not affiliated</strong> with
+      postmarketOS or Nura.</p>
+
+    <h2>How it works</h2>
+    <ul>
+      <li>Every commit is signed off (<code>git commit -s</code>).</li>
+      <li>AI help is disclosed per commit with an <code>Assisted-by:</code> line. A human signs off and
+        takes responsibility for the change.</li>
+      <li>Upstream authors and licenses are always kept.</li>
+      <li>New original port work is <strong>GPL-3.0-or-later</strong>. Upstream code keeps its upstream license.</li>
+      <li>We send nothing AI-assisted to projects that don't accept it.</li>
+    </ul>
+
+    <h2>The repositories</h2>
+    <div class="grid">
+      <div class="card"><h3><a href="https://github.com/SmechMobile-Coalition/org-policy">org-policy</a></h3>
+        <p>The rules, short and readable.</p></div>
+      <div class="card"><h3><a href="https://github.com/SmechMobile-Coalition/smaports">smaports</a></h3>
+        <p>Our own ports. This is where you submit yours.</p></div>
+      <div class="card"><h3><a href="https://github.com/SmechMobile-Coalition/pmaports">pmaports</a></h3>
+        <p>The upstream package tree with its original structure, minus the SM-T220 packages.</p></div>
+    </div>
+
+    <h2>Submit a port</h2>
+    <ol>
+      <li>Read <a href="https://github.com/SmechMobile-Coalition/smaports/blob/main/CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a>.</li>
+      <li>Fork <code>smaports</code> and branch from <code>submissions</code>.</li>
+      <li>Open a pull request against the <code>submissions</code> branch.</li>
+    </ol>
+    <p>You keep your name on it, and your license stays as it is. Please say honestly what you
+      tested and what you didn't.</p>
+
+    <h2>Where this could go</h2>
+    <p>Today this is a small collection point. With funding, members and enough people who want it, it
+      could grow into a full-scale postmarketOS/Nura fork that continues its own work. That is a
+      possibility, not a promise or a timeline.</p>
+  </main>
+
+  <footer>
+    SmechMobile Coalition. Not affiliated with postmarketOS or Nura.
+    <a href="https://github.com/SmechMobile-Coalition">github.com/SmechMobile-Coalition</a>
+  </footer>
+</div>
+</body>
+</html>
